@@ -30,23 +30,24 @@ public class StationaryLaunchAuto extends LinearOpMode {
             // 28.0 is the tick count for a bare goBILDA motor with no gearbox
             double targetTicksPerSecond = (1500.0 * 28.0) / 60.0;
             launcher.setVelocity(targetTicksPerSecond);
-           
+
             sleep(1500);
 
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < 4 && opModeIsActive(); i++) {
                 // Spin kicker counter-clockwise to push ball into the launcher
                 kicker.setPower(1.0);
                 sleep(1000); // Run kicker for 1 second
-               
+
                 // Stop kicker and wait for the next ball to drop into place
                 kicker.setPower(0.0);
                 // Half-second pause between shots gives the launcher motor
-                // time to recover back to 2600 RPM before the next ball hits it
+                // time to recover speed before the next ball hits it
                 sleep(500);
             }
-
-            // 3. Shut launcher down safely after all 4 balls are gone
-            launcher.setVelocity(0.0);
         }
+
+        // Shut launcher and kicker down even if the opmode was stopped early
+        launcher.setVelocity(0.0);
+        kicker.setPower(0.0);
     }
 }
